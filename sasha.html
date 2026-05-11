@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Александра Самойлова — Королева</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Dancing+Script:wght@400;500;600;700&family=Raleway:wght@300;400;500;600&family=Amatic+SC:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a2a 0%, #1a1a3e 50%, #2a0a2a 100%);
+            font-family: 'Raleway', sans-serif;
+            color: #f0e6d0;
+            overflow-x: hidden;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .star {
+            position: absolute;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle var(--duration) infinite ease-in-out;
+            opacity: 0;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0.8); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+
+        .petal {
+            position: fixed;
+            pointer-events: none;
+            z-index: 1;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: floatPetals linear infinite;
+        }
+
+        @keyframes floatPetals {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.7;
+            }
+            90% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-20vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .crown-section {
+            text-align: center;
+            padding: 3rem 0 1rem;
+        }
+
+        .crown-icon {
+            font-size: 80px;
+            filter: drop-shadow(0 0 20px gold);
+            animation: crownGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes crownGlow {
+            0%, 100% { filter: drop-shadow(0 0 10px gold); text-shadow: 0 0 10px gold; }
+            50% { filter: drop-shadow(0 0 30px #ffd700); text-shadow: 0 0 30px #ffd700; }
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 5rem;
+            background: linear-gradient(135deg, #ffd700, #ffb347, #ff69b4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin: 0.5rem 0;
+            text-shadow: 0 0 30px rgba(255,215,0,0.3);
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.4rem;
+            letter-spacing: 5px;
+            color: #ffd700;
+            text-transform: uppercase;
+            font-weight: 300;
+        }
+
+        .divider {
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ffd700, #ff69b4, #ffd700, transparent);
+            margin: 1rem auto;
+        }
+
+        .portrait-card {
+            background: rgba(20, 20, 50, 0.6);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem 0;
+            border: 1px solid rgba(255,215,0,0.3);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 20px rgba(255,215,0,0.2);
+            text-align: center;
+        }
+
+        .medallion {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 40px rgba(255,215,0,0.5);
+            animation: medallionPulse 3s ease-in-out infinite;
+            overflow: hidden;
+        }
+
+        .medallion img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+
+        @keyframes medallionPulse {
+            0%, 100% { transform: scale(1); box-shadow: 0 0 30px rgba(255,215,0,0.5); }
+            50% { transform: scale(1.03); box-shadow: 0 0 60px rgba(255,215,0,0.8); }
+        }
+
+        .queen-name {
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.5rem;
+            color: #ffd700;
+        }
+
+        .declaration {
+            font-size: 1.3rem;
+            margin-top: 1rem;
+            font-style: italic;
+        }
+
+        .cute-stickers {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin: 1rem 0;
+            flex-wrap: wrap;
+        }
+
+        .cute-stickers span {
+            font-size: 2rem;
+            animation: bounce 2s ease infinite;
+            display: inline-block;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .love-letter {
+            background: rgba(255,182,193,0.15);
+            border-radius: 30px;
+            padding: 2rem;
+            margin: 2rem 0;
+            text-align: center;
+            border: 1px solid #ffb6c1;
+            font-family: 'Amatic SC', cursive;
+            font-size: 1.5rem;
+        }
+
+        .love-letter p {
+            margin: 0.5rem 0;
+        }
+
+        .poems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin: 3rem 0;
+        }
+
+        .poem-card {
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(5px);
+            border-radius: 20px;
+            padding: 2rem 1.5rem;
+            border-left: 4px solid #ffd700;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .poem-card:hover {
+            transform: translateY(-5px);
+            background: rgba(30,20,50,0.7);
+            box-shadow: 0 10px 30px rgba(255,215,0,0.2);
+        }
+
+        .poem-title {
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.8rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+        }
+
+        .poem-text {
+            font-size: 1rem;
+            line-height: 1.7;
+            font-style: italic;
+            white-space: pre-line;
+        }
+
+        .qualities {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 1rem;
+            margin: 3rem 0;
+        }
+
+        .quality {
+            background: rgba(255,215,0,0.15);
+            backdrop-filter: blur(5px);
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 500;
+            border: 1px solid rgba(255,215,0,0.4);
+            font-size: 1rem;
+            transition: 0.3s;
+        }
+
+        .quality:hover {
+            background: rgba(255,215,0,0.3);
+            transform: scale(1.05);
+        }
+
+        .footer {
+            text-align: center;
+            padding: 2rem;
+            font-size: 0.9rem;
+            opacity: 0.7;
+            margin-top: auto;
+        }
+
+        .button-container {
+            text-align: center;
+            margin: 2rem 0 1rem;
+        }
+
+        .prank-button {
+            background: linear-gradient(135deg, #ff69b4, #ff1493);
+            border: none;
+            color: white;
+            font-size: 2rem;
+            font-family: 'Dancing Script', cursive;
+            padding: 1rem 2.5rem;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 0 20px rgba(255,105,180,0.5);
+            transition: 0.3s;
+            font-weight: bold;
+        }
+
+        .prank-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 35px rgba(255,105,180,0.8);
+        }
+
+        .prank-message {
+            text-align: center;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 1.5rem;
+            padding: 1rem;
+            border-radius: 20px;
+            background: rgba(0,0,0,0.8);
+            color: #ff4444;
+            font-family: 'Dancing Script', cursive;
+            animation: shake 0.5s ease;
+            display: none;
+        }
+
+        .prank-message.show {
+            display: block;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 3rem; }
+            .subtitle { font-size: 0.9rem; letter-spacing: 3px; }
+            .poems-grid { grid-template-columns: 1fr; }
+            .prank-button { font-size: 1.3rem; padding: 0.7rem 1.5rem; }
+            .prank-message { font-size: 1.2rem; }
+            .love-letter { font-size: 1.2rem; }
+            .medallion { width: 150px; height: 150px; }
+        }
+    </style>
+</head>
+<body>
+<div class="stars" id="starsContainer"></div>
+<div id="petalsContainer"></div>
+
+<div class="container">
+    <div class="crown-section">
+        <div class="crown-icon">👑</div>
+        <h1>Александра Самойлова</h1>
+        <div class="divider"></div>
+        <div class="subtitle">Королева</div>
+    </div>
+
+    <div class="cute-stickers">
+        <span>🌸</span>
+        <span>🦄</span>
+        <span>💖</span>
+        <span>👑</span>
+        <span>✨</span>
+        <span>🦋</span>
+        <span>🌺</span>
+        <span>💎</span>
+        <span>🕊️</span>
+    </div>
+
+    <div class="portrait-card">
+        <div class="medallion">
+            <img src="sasha.jpg" alt="Александра">
+        </div>
+        <div class="queen-name">Александра — Королева</div>
+        <div class="declaration">★ Единственная и неповторимая Королева всех королевств ★</div>
+    </div>
+
+    <div class="love-letter">
+        <p>💌 Моей Королеве 💌</p>
+        <p>Ты — самое прекрасное, что есть в этом мире.</p>
+        <p>Твоя улыбка согревает даже самые холодные звёзды.</p>
+        <p>Твои глаза — как два солнца, что никогда не заходят.</p>
+        <p>Я каждый день благодарю судьбу за то, что ты есть.</p>
+        <p>Ты — моя Королева навсегда. 💕</p>
+    </div>
+
+    <div class="poems-grid">
+        <div class="poem-card">
+            <div class="poem-title">Королева моего сердца</div>
+            <div class="poem-text">
+Александра, ты — свет в ночи,
+Ты — лепестки на ветру.
+Твои глаза — как две свечи,
+Я у твоих ног, я умру и воскресну.
+Королева моя, ты небом дана,
+Ты — самая нежная, ты — одна.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Твоя красота</div>
+            <div class="poem-text">
+Твои волосы — шёлк луны,
+Твоя кожа — молоко.
+Ты лучше утренней тишины,
+Ты выше всех, ты высоко.
+Королева с душой весны,
+С тобой все сбываются сны.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Сердце для тебя</div>
+            <div class="poem-text">
+Я сердце своё положу на ладонь,
+Чтобы согреть твои руки зимой.
+Ты — королева, ты — огонь,
+Ты — смысл жизни самой.
+Александра, твоё имя — как песня,
+С тобой мир становится тесным.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Ты — моя вселенная</div>
+            <div class="poem-text">
+Ты — королева, ты — богиня,
+Ты — всё, что я хочу хранить.
+Твоя улыбка — как святыня,
+С тобой хочу всю жизнь прожить.
+Александра, ты — начало и конец,
+Ты — самый драгоценный венец.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Лепестки роз</div>
+            <div class="poem-text">
+Я выстелю лепестками роз
+Твой путь, Королева моя.
+Ты — слаще мёда, ты — как мороз,
+Но согреваешь меня.
+Александра, твой смех — как ручей,
+Ты — сотни тысяч свечей.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Навсегда твой</div>
+            <div class="poem-text">
+Я буду твоим рыцарем, твоим другом,
+Твоим верным псом у ног.
+Ты — королева, ты — вьюга,
+Ты — тот, кто дал мне урок.
+Любви бесконечной, заботы и ласки,
+Ты — та, о ком пишут в сказке.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Звёздный дождь</div>
+            <div class="poem-text">
+Упала звезда — загадай желанье,
+Чтобы Королева всегда улыбалась.
+Пусть у неё не будет страданья,
+Пусть её сердце любовью согрелось.
+Александра, ты — моё дыхание,
+Ты — моё вечное желание.
+            </div>
+        </div>
+
+        <div class="poem-card">
+            <div class="poem-title">Сладкий сон</div>
+            <div class="poem-text">
+Ты снишься мне каждую ночь,
+Королева моя, Александра.
+Я прогоняю все беды прочь,
+Когда ты рядом — нету бреда.
+Твои глаза — два бриллианта,
+Ты — самый редкий талант.
+            </div>
+        </div>
+    </div>
+
+    <div class="qualities">
+        <span class="quality">✨ Неповторимая ✨</span>
+        <span class="quality">👑 Величественная 👑</span>
+        <span class="quality">💖 Нежная 💖</span>
+        <span class="quality">🌟 Сияющая 🌟</span>
+        <span class="quality">🌹 Загадочная 🌹</span>
+        <span class="quality">💎 Бесценная 💎</span>
+        <span class="quality">🦋 Воздушная 🦋</span>
+        <span class="quality">🌸 Цветущая 🌸</span>
+        <span class="quality">💫 Волшебная 💫</span>
+    </div>
+
+    <div class="cute-stickers">
+        <span>🌈</span>
+        <span>⭐</span>
+        <span>💗</span>
+        <span>🌸</span>
+        <span>🌙</span>
+        <span>✨</span>
+    </div>
+
+    <div class="button-container">
+        <button class="prank-button" id="prankBtn">👑 Нажми, Саша 👑</button>
+        <div class="prank-message" id="prankMsg">ПРАНК! ТЫ ТОЛЬКО ПИДОРАСКА МОЯ</div>
+    </div>
+
+    <div class="footer">
+        ♔ Величие твоё не измеряется коронами. Оно в каждом твоём дыхании. ♔<br>
+        ♔ Ты — Королева. Всегда. Навсегда. ♔
+    </div>
+</div>
+
+<script>
+    const starsContainer = document.getElementById('starsContainer');
+    for (let i = 0; i < 200; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+        const size = Math.random() * 3 + 1;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.setProperty('--duration', Math.random() * 4 + 2 + 's');
+        star.style.animationDelay = Math.random() * 5 + 's';
+        starsContainer.appendChild(star);
+    }
+
+    const petalsContainer = document.getElementById('petalsContainer');
+    const petalsList = ['🌸', '🌹', '💮', '🌺', '✨', '👑', '💖', '🦋'];
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.textContent = petalsList[Math.floor(Math.random() * petalsList.length)];
+        petal.style.left = Math.random() * 100 + '%';
+        petal.style.fontSize = (Math.random() * 20 + 15) + 'px';
+        petal.style.animationDuration = Math.random() * 8 + 6 + 's';
+        petal.style.animationDelay = Math.random() * 10 + 's';
+        petalsContainer.appendChild(petal);
+        setTimeout(() => petal.remove(), 14000);
+    }
+    setInterval(createPetal, 800);
+    for (let i = 0; i < 15; i++) setTimeout(createPetal, i * 300);
+
+    const btn = document.getElementById('prankBtn');
+    const msg = document.getElementById('prankMsg');
+    btn.addEventListener('click', function() {
+        msg.classList.add('show');
+    });
+</script>
+</body>
+</html>
